@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abuse Report</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0d1117; /* coding-style dark */
+    color: #00ff9c; /* green text */
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    font-size: 32px;
+    font-weight: bold;
+    color: red; /* site name red */
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+}
+
+select, input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    background: #161b22;
+    border: 1px solid #00ff9c;
+    color: #00ff9c;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: red;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkred;
+}
+
+.disclaimer {
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>Abuse Report</header>
+
+<div class="container">
+
+<label>Select Report Type</label>
+<select id="type">
+<option>👤 User</option>
+<option>📢 Channel</option>
+<option>👥 Group</option>
+</select>
+
+<label>Reason</label>
+<select id="reason">
+<option>⚔️ Violence</option>
+<option>💊 Illegal Drugs</option>
+<option>🎭 Fake Account</option>
+<option>📩 Spam</option>
+<option>💰 Fraudulent Activity</option>
+<option>😡 Harassment & Bullying</option>
+<option>🔞 Pornography</option>
+<option>🚨 Child Abuse</option>
+<option>📄 Personal Details Leak</option>
+<option>✏️ Other</option>
+</select>
+
+<label>If Other, specify:</label>
+<textarea id="other"></textarea>
+
+<label>Target Username</label>
+<input type="text" id="username" placeholder="@username">
+
+<div class="disclaimer">
+By clicking report, you acknowledge the report is truthful and you must send screenshot proof manually to abuse@telegram.org.
+</div>
+
+<button onclick="sendReport()">Submit Report</button>
+
+</div>
+
+<footer>Developed by @lordozaihimself1</footer>
+
+<script>
+function randomText() {
+    const texts = [
+        "This report concerns a serious violation involving misuse of the platform. The reported entity has been engaged in activities that breach community guidelines and may pose harm to users. Immediate review and necessary action is strongly recommended to maintain safety and integrity.",
+        
+        "I am submitting this report regarding suspicious and harmful behavior observed. The account/channel/group appears to be violating policies through inappropriate or illegal actions. This issue requires urgent attention to prevent further risk to users.",
+        
+        "The entity reported has shown repeated involvement in actions that contradict platform rules. This includes harmful engagement that could affect user safety. A detailed review and enforcement action is requested as soon as possible."
+    ];
+    return texts[Math.floor(Math.random() * texts.length)];
+}
+
+function sendReport() {
+    let type = document.getElementById("type").value;
+    let reason = document.getElementById("reason").value;
+    let other = document.getElementById("other").value;
+    let username = document.getElementById("username").value;
+
+    let finalReason = reason.includes("Other") && other ? other : reason;
+
+    let body = `Report Type: ${type}
+Target: ${username}
+Reason: ${finalReason}
+
+${randomText()}`;
+
+    let mailto = `mailto:abuse@telegram.org?subject=Abuse Report&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailto;
+}
+</script>
+
+</body>
+</html>
